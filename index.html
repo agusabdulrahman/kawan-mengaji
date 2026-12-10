@@ -41,22 +41,24 @@
    LAYOUT: hero dua kolom -> fitur -> jadwal -> cara pasang -> FAQ */
 :root{--bg:#0d0d0b;--el:#151411;--card:#1a1813;--bd:#2a261e;--cr:#f2ede2;--mu:#a9a293;--dim:#7a7366;--gold:#c9ab6f;--gs:rgba(201,171,111,.13);--green:#8aa88b;color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
 body{font:16px/1.6 Inter,system-ui,sans-serif;background:var(--bg);color:var(--cr);-webkit-font-smoothing:antialiased;overflow-x:clip}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 a{color:inherit}
 .serif{font-family:'Cormorant Garamond',Georgia,serif}
-.nav{position:sticky;top:0;z-index:40;background:rgba(13,13,11,.88);backdrop-filter:blur(12px);border-bottom:1px solid #1d1b16}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.nav{position:sticky;top:0;z-index:40;padding:16px 20px 0}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:16px;padding:0 9px 0 22px;background:rgba(21,20,17,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--bd);border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.nav .btn{min-height:44px}
+@media(max-width:760px){.nav{padding:10px 12px 0}.nav .wrap{height:58px;padding:0 7px 0 16px}.nav .btn{padding:0 18px}}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:15px}
 .links{display:flex;gap:24px}.links a{color:var(--mu);text-decoration:none;font-size:14px}.links a:hover{color:var(--cr)}
-@media(max-width:760px){.links{display:none}}
+@media(max-width:1000px){.links{display:none}}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;border-radius:999px;padding:0 22px;font:600 14px Inter,sans-serif;cursor:pointer;text-decoration:none;border:1px solid transparent;transition:.15s}
 .btn-c{background:var(--cr);color:#141310}.btn-c:hover{background:#fff}
 .btn-o{border-color:var(--bd);color:var(--cr);background:none}.btn-o:hover{border-color:var(--gold);color:var(--gold)}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center;padding:64px 0 72px}
-@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);padding:36px 0 56px;gap:40px}}
+@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr);padding:28px 0 52px;gap:36px}}
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
 .pill{font-size:13px;font-weight:500;padding:5px 12px;border-radius:999px;display:inline-flex;align-items:center;gap:7px}
 .p-ok{color:#b7d7b8;background:rgba(138,168,139,.13);border:1px solid rgba(138,168,139,.35)}
@@ -86,7 +88,7 @@ h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clam
 h2{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(30px,3.8vw,42px);line-height:1.1;text-wrap:balance;max-width:720px}
 .sub{color:var(--mu);max-width:640px;margin-top:12px}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
-@media(max-width:860px){.g3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.g3{grid-template-columns:minmax(0,1fr)}}
 .f{background:var(--el);border:1px solid var(--bd);border-radius:20px;padding:26px}
 .ic{width:42px;height:42px;border-radius:12px;background:var(--gs);color:var(--gold);display:grid;place-items:center;margin-bottom:16px}
 .f h3{font-size:18px;font-weight:600;margin-bottom:8px}
@@ -96,7 +98,7 @@ h2{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(30px,3
 .more{display:inline-block;margin-top:18px;font-size:14px;font-weight:600;color:var(--gold);text-decoration:none}.more:hover{text-decoration:underline}
 .f li{padding-left:18px;position:relative}.f li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--gold)}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;margin-top:8px}
-@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.split{grid-template-columns:minmax(0,1fr)}}
 .times{background:var(--el);border:1px solid var(--bd);border-radius:20px;padding:10px 22px}
 .t{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid #221f19;font-size:15px}
 .t:last-child{border:0}.t b{font-variant-numeric:tabular-nums;font-weight:500}
@@ -178,7 +180,32 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .lock{border:1px dashed #4a4335;border-radius:12px;padding:16px 10px;text-align:center;margin:8px 0 10px}
 .fb{display:grid;grid-template-columns:24px 1fr 1fr;gap:7px;align-items:center;border-top:1px solid #221f19;margin:0 -16px;padding:10px 16px 16px;font-size:11.5px}
 .fb span{height:34px;border-radius:10px;display:grid;place-items:center}
-@media(min-width:861px){.rev>:first-child{order:2}}
+@media(min-width:701px){.rev>:first-child{order:2}}
+/* tablet (iPad mini dll.) */
+@media(min-width:701px) and (max-width:1000px){
+  .hero{grid-template-columns:minmax(0,1fr) auto;gap:32px;padding:48px 0 64px}
+  .split{grid-template-columns:minmax(0,1fr) auto;gap:32px}.split.rev{grid-template-columns:auto minmax(0,1fr)}
+  .hero .phone,.split .phone{width:290px;height:600px}
+  .g3{gap:14px}.f{padding:22px 20px}.f h3{font-size:17px}
+}
+/* HP */
+@media(max-width:700px){
+  .sec{padding:52px 0}
+  .lead{font-size:16px}
+  .acts .btn{flex:1 1 auto;justify-content:center}
+  .f,.st{padding:22px}
+  .g3{margin-top:28px;gap:14px}
+  .shots{margin:4px -20px 0;padding:28px 20px 16px;gap:16px;scroll-padding-inline:20px}
+  .shots figure{scroll-snap-align:start}
+  .shots .phone{width:280px;height:580px}
+  .cta{padding:48px 20px;margin:0 0 52px}
+  footer .wrap{flex-direction:column;gap:6px}
+}
+.install-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:22px}
+.install-cta span{font-size:14px;color:var(--mu)}
+@media(max-width:700px){.install-cta .btn{width:100%;justify-content:center}}
+.st.you{border-color:rgba(201,171,111,.55);box-shadow:0 0 0 1px rgba(201,171,111,.18)}
+.you-tag{font-size:11px;font-weight:600;color:#141310;background:var(--gold);border-radius:99px;padding:2px 8px;margin-left:8px;vertical-align:2px}
 </style>
 </head>
 <body id="top">
@@ -346,11 +373,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <h2>Pasang di layar utama HP, tanpa unduh file besar.</h2>
   <p class="sub">Kawan Mengaji berjalan sebagai Web App (PWA): ikon di layar utama, terbuka layar penuh seperti aplikasi biasa.</p>
   <div class="g2">
-    <div class="st"><div class="sth"><b>Android</b><span class="tag">Google Chrome</span></div>
+    <div class="st" data-os="android"><div class="sth"><b>Android</b><span class="tag">Google Chrome</span></div>
       <ol class="steps"><li><span>Buka <strong>Kawan Mengaji</strong> di Chrome.</span></li><li><span>Ketuk <strong>titik tiga (⋮)</strong> di pojok kanan atas.</span></li><li><span>Pilih <strong>Tambahkan ke layar utama</strong> atau <strong>Instal aplikasi</strong>.</span></li></ol></div>
-    <div class="st"><div class="sth"><b>iPhone &amp; iPad</b><span class="tag">Safari</span></div>
+    <div class="st" data-os="ios"><div class="sth"><b>iPhone &amp; iPad</b><span class="tag">Safari</span></div>
       <ol class="steps"><li><span>Buka <strong>Kawan Mengaji</strong> di Safari.</span></li><li><span>Ketuk ikon <strong>Bagikan</strong> (kotak dengan panah ke atas).</span></li><li><span>Pilih <strong>Tambahkan ke Layar Utama</strong>, lalu <strong>Tambah</strong>.</span></li></ol></div>
   </div>
+  <div class="install-cta"><a href="https://app.kawanmengaji.com" class="btn btn-c">Buka Kawan Mengaji sekarang</a><span>Gratis, langsung dari browser HP kamu.</span></div>
   <div class="soon">
     <p><strong style="color:var(--cr)">Versi Play Store &amp; App Store sedang dikembangkan.</strong> Tanggal rilis akan diumumkan di halaman ini. Sementara itu, versi Web App sudah bisa dipakai sepenuhnya.</p>
     <span class="pill p-soon">Segera hadir</span>
@@ -387,6 +415,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   const sh=document.getElementById('shots'),mv=d=>sh.scrollBy({left:d*350,behavior:'smooth'});
   document.getElementById('sp').onclick=()=>mv(-1);document.getElementById('sn').onclick=()=>mv(1);
   const nv=document.querySelector('.snav'),fit=()=>{nv.hidden=sh.scrollWidth<=sh.clientWidth+4};fit();addEventListener('resize',fit);
+  const ua=navigator.userAgent,os=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?'ios':/Android/.test(ua)?'android':'';
+  if(os){const c=document.querySelector('.st[data-os="'+os+'"]');c.classList.add('you');c.querySelector('b').insertAdjacentHTML('beforeend','<span class="you-tag">HP kamu</span>');c.parentNode.prepend(c)}
   sh.addEventListener('keydown',e=>{if(e.key==='ArrowRight')mv(1);if(e.key==='ArrowLeft')mv(-1)});sh.tabIndex=0;
 }
 </script>
