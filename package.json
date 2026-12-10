@@ -1,0 +1,7 @@
+{
+  "name": "kawanmengaji-landing",
+  "private": true,
+  "scripts": {
+    "dev": "npx --yes serve@14 site -l 3000 --no-clipboard"
+  }
+}
