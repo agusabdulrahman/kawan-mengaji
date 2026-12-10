@@ -2,7 +2,6 @@ services:
   app:
     environment:
       NGINX_ENTRYPOINT_QUIET_LOGS: '1'
-      VITE_CLERK_PUBLISHABLE_KEY: ${VITE_CLERK_PUBLISHABLE_KEY:-}
     image: ghcr.io/agusabdulrahman/kawan-mengaji:latest
     ports:
       - '3010:80'

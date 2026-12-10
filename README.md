@@ -1,81 +1,33 @@
-# kawanmengaji
+# Kawan Mengaji — Landing page
 
-Modern Vite + React app for Qur'an learning features (tajweed practice, surah views, quizzes) with Gemini, Supabase, and Clerk integrations.
+Landing page statis untuk [kawanmengaji.com](https://kawanmengaji.com). Aplikasinya sendiri ada di [app.kawanmengaji.com](https://app.kawanmengaji.com).
 
-## Requirements
+> Kode Web App (React) lama dipindah ke branch `web-app`.
 
-- Node.js (LTS recommended)
+## Struktur
 
-## Quick Start
+- `site/` — semua file yang disajikan (`index.html`, `404.html`, `og.png`, `logo.png`, `favicon.svg`, `robots.txt`, `sitemap.xml`, `llms.txt`)
+- `nginx.conf` — 404 asli untuk alamat yang tidak ada, `/web` dialihkan ke app
+- `Dockerfile` — image nginx berisi folder `site/`
+- `.github/workflows/docker-publish.yml` — build & push image ke GHCR setiap push ke `main`
 
-1. Install dependencies:
-   `npm install`
-2. Create `.env.local` with the required keys (see below).
-3. Start the dev server:
-   `npm run dev`
-
-## Environment Variables
-
-Create `.env.local` with these keys:
-
-- `GEMINI_API_KEY`
-- `VITE_CLERK_PUBLISHABLE_KEY`
-- `VITE_SUPABASE_URL`
-- `VITE_SUPABASE_ANON_KEY`
-- `VITE_WHISPER_ALIGN_URL` (optional if you are not running the align service)
-- `VITE_OPENAI_API_KEY` (optional if you are not using Whisper)
-- `WHISPER_MODEL` (optional; defaults to `whisper-1`)
-
-## Scripts
-
-- `npm run dev` starts the Vite dev server.
-- `npm run build` builds for production.
-- `npm run preview` previews the production build locally.
-
-## Project Structure
+## Lihat secara lokal
 
 ```
-├── .github
-│   └── workflows
-│       └── deploy.yml
-├── components
-│   ├── AdminView.tsx
-│   ├── MadrasahPath.tsx
-│   ├── MadrasahQuiz.tsx
-│   ├── Navbar.tsx
-│   ├── ProfileView.tsx
-│   ├── SurahCard.tsx
-│   ├── SurahDetailView.tsx
-│   ├── TajweedGuide.tsx
-│   ├── TajweedPractice.tsx
-│   └── TajweedText.tsx
-├── services
-│   ├── geminiService.ts
-│   ├── learningData.ts
-│   ├── quranService.ts
-│   ├── supabaseClient.ts
-│   └── userState.ts
-├── supabase
-│   └── functions
-│       ├── _shared
-│       │   └── cors.ts
-│       └── whisper-score
-│           └── index.ts
-├── .dockerignore
-├── .gitignore
-├── App.tsx
-├── Dockerfile
-├── README.md
-├── docker-compose.yml
-├── index.html
-├── index.tsx
-├── metadata.json
-├── nginx.conf
-├── package-lock.json
-├── package.json
-├── tsconfig.json
-├── types.ts
-└── vite.config.ts
+docker build -t kawan-mengaji-landing .
+docker run --rm -p 8080:80 kawan-mengaji-landing
 ```
 
----
+Lalu buka http://localhost:8080. Atau buka `site/index.html` langsung di browser.
+
+## Deploy
+
+Push ke `main` → GitHub Actions membangun `ghcr.io/agusabdulrahman/kawan-mengaji:latest`. Di server:
+
+```
+docker compose pull && docker compose up -d
+```
+
+## Saat mengubah konten
+
+Perbarui `<lastmod>` di `site/sitemap.xml`, dan `site/llms.txt` bila fitur berubah.

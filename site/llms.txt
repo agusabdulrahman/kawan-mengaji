@@ -1,0 +1,27 @@
+# Kawan Mengaji
+
+> Kawan Mengaji adalah aplikasi Al-Qur'an berbahasa Indonesia yang gratis dan tanpa iklan. Isinya Al-Qur'an 114 surah dengan Latin dan terjemahan Indonesia (penomoran juz Mushaf Madinah), pelacak hafalan Al-Qur'an serta Doa & Dzikir, dan jadwal sholat otomatis sesuai lokasi dengan metode Kemenag RI. Berjalan sebagai Web App (PWA) di browser; versi Android dan iOS sedang dikembangkan.
+
+## Tautan utama
+
+- [Landing page](https://kawanmengaji.com/): penjelasan fitur, cara pasang, dan FAQ
+- [Buka aplikasi](https://app.kawanmengaji.com): Web App Kawan Mengaji
+
+## Fitur
+
+- Al-Qur'an: 114 surah, teks Arab, Latin, dan terjemahan Indonesia; navigasi juz mengikuti Mushaf Madinah (604 halaman, 30 juz); ukuran huruf Arab dan Latin bisa diatur; pencarian ayat lewat nomor atau kata; baca otomatis dengan 5 tingkat kecepatan.
+- Hafalan: target hafalan per rentang ayat; status Sedang dihafal dan Hafal/Lancar; kumpulan Doa & Dzikir harian.
+- Tes hafalan & muraja'ah: mode Standar, Tutup Arab, dan Tutup Terjemah; tandai tiap ayat Lancar atau Belum Lancar.
+- Bagikan ayat: kartu ayat siap dibagikan dalam format Post, Story, atau Persegi, dengan terjemahan atau Latin.
+- Jadwal sholat: dihitung di perangkat berdasarkan lokasi GPS dengan parameter Kemenag RI (Subuh 20°, Isya 18°, ihtiyat 2 menit); kota bisa dipilih manual. Lokasi tidak dikirim ke server.
+
+## Cara pasang
+
+- Android: buka https://app.kawanmengaji.com di Chrome, ketuk menu titik tiga, pilih "Tambahkan ke layar utama" atau "Instal aplikasi".
+- iPhone & iPad: buka di Safari, ketuk Bagikan, pilih "Tambahkan ke Layar Utama".
+
+## Akun resmi
+
+- Instagram: https://www.instagram.com/kawanmengaji
+- TikTok: https://www.tiktok.com/@kawanmengaji
+- YouTube: https://www.youtube.com/@kawanmengaji

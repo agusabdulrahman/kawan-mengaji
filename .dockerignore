@@ -1,8 +1,8 @@
+.git
+.github
+.env
+docs
+backup
 node_modules
 dist
-.git
-.env
-npm-debug.log
 docker-compose.yml
-.venv
-venv
