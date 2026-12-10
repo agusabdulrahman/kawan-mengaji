@@ -10,12 +10,22 @@
 <meta property="og:title" content="Kawan Mengaji — Teman kecil untuk istiqamah mengaji">
 <meta property="og:description" content="Baca Al-Qur'an dengan tenang, pantau hafalan Qur'an dan doa, dan tahu waktu sholat sesuai lokasimu. Tanpa iklan.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://kawanmengaji.com/">
+<meta property="og:site_name" content="Kawan Mengaji">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Kawan Mengaji — Teman kecil untuk istiqamah mengaji">
+<meta name="twitter:description" content="Baca Al-Qur'an dengan tenang, pantau hafalan Qur'an dan doa, dan tahu waktu sholat sesuai lokasimu. Tanpa iklan.">
+<link rel="canonical" href="https://kawanmengaji.com/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0d0d0b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"Kawan Mengaji","applicationCategory":"LifestyleApplication","operatingSystem":"Web, PWA","inLanguage":"id",
 "description":"Aplikasi Al-Qur'an digital, pelacak hafalan Qur'an serta Doa & Dzikir, dan jadwal sholat otomatis berdasarkan lokasi (metode Kemenag). Ringan dan tanpa iklan.",
+"url":"https://kawanmengaji.com/",
 "offers":{"@type":"Offer","price":"0","priceCurrency":"IDR"},
 "featureList":["Al-Qur'an 114 surah dengan Latin dan terjemahan Indonesia","Navigasi per juz mengikuti Mushaf Madinah","Baca otomatis dengan 5 tingkat kecepatan","Pengatur ukuran huruf Arab dan Latin, pencarian ayat","Tes hafalan dan muraja'ah dengan mode Tutup Arab atau Tutup Terjemah","Bagikan ayat sebagai gambar Post, Story, atau Persegi","Pelacak hafalan Al-Qur'an dan Doa & Dzikir dengan status Sedang dihafal dan Hafal","Jadwal sholat otomatis via GPS dengan metode Kemenag RI"]
 }
@@ -154,7 +164,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .shots figure{flex:none;scroll-snap-align:center;display:grid;gap:14px;justify-items:center}
 .shots figcaption{font-size:15px;color:var(--mu);text-align:center;max-width:280px}
 .shots figcaption b{color:var(--cr);display:block;font-weight:600}
-.snav{display:flex;gap:10px;justify-content:flex-end;margin-top:-8px}
+.snav[hidden]{display:none}.snav{display:flex;gap:10px;justify-content:flex-end;margin-top:-8px}
 .snav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--bd);background:none;color:var(--cr);cursor:pointer;font-size:18px}
 .snav button:hover{border-color:var(--gold);color:var(--gold)}
 @media(max-width:420px){.phone{width:290px;height:600px}}
@@ -193,8 +203,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     </div>
     <div class="trust"><span>Tanpa iklan</span><span>Mushaf Madinah</span><span>Metode Kemenag RI</span></div>
   </div>
-  <div class="visual" aria-label="Contoh tampilan aplikasi">
-    <div class="phone" data-tab="0"><div class="pb">
+  <div class="visual">
+    <div class="phone" aria-hidden="true" data-tab="0"><div class="pb">
 <div class="hd"><span class="lg"><svg width="20" height="18" viewBox="0 0 120 110" fill="none"><path d="M20 26 C36 22,50 28,60 40 C70 28,84 22,100 26 L92 52 C78 48,66 52,60 60 C54 52,42 48,28 52 Z" fill="#F2EDE2"/><path d="M40 54 L84 88" stroke="#F2EDE2" stroke-width="10" stroke-linecap="round"/><path d="M80 54 L36 88" stroke="#F2EDE2" stroke-width="10" stroke-linecap="round"/><path d="M24 93 C48 101,78 99,96 89" stroke="#C9AB6F" stroke-width="4" stroke-linecap="round"/></svg>KAWAN MENGAJI</span><span class="av">A</span></div>
 <div class="cap">Rabu · 29 Jumadil Akhir 1448 H</div>
 <div class="is" style="font-size:27px;line-height:1.05;margin:6px 0 10px">Assalamu'alaikum,<br><em class="gd">Fulan.</em></div>
@@ -242,17 +252,17 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <section class="sec" id="tampilan">
   <div class="kick">Tampilan aplikasi</div>
   <h2>Tenang di mata, jelas di setiap layar.</h2>
-  <div class="shots" id="shots"><figure><div class="phone" data-tab="1"><div class="pb">
+  <div class="shots" id="shots"><figure><div class="phone" aria-hidden="true" data-tab="1"><div class="pb">
 <div class="is" style="font-size:30px;margin:4px 0 12px">Al-Qur'an</div>
 <div class="srch">⌕  Cari surah, arti, atau nomor…</div>
 <div class="tabs"><span class="on">Surah</span><span>Juz</span><span>Penanda</span></div>
 <div class="li"><span class="num">01</span><span>Al-Fatihah<small>Makkiyah · 7 ayat</small></span><span class="ar2">الفاتحة</span></div><div class="li"><span class="num">02</span><span>Al-Baqarah<small>Madaniyah · 286 ayat</small></span><span class="ar2">البقرة</span></div><div class="li"><span class="num">03</span><span>Ali 'Imran<small>Madaniyah · 200 ayat</small></span><span class="ar2">آل عمران</span></div><div class="li"><span class="num">04</span><span>An-Nisa'<small>Madaniyah · 176 ayat</small></span><span class="ar2">النساء</span></div><div class="li"><span class="num">05</span><span>Al-Ma'idah<small>Madaniyah · 120 ayat</small></span><span class="ar2">المائدة</span></div><div class="li"><span class="num">06</span><span>Al-An'am<small>Makkiyah · 165 ayat</small></span><span class="ar2">الأنعام</span></div><div class="li"><span class="num">07</span><span>Al-A'raf<small>Makkiyah · 206 ayat</small></span><span class="ar2">الأعراف</span></div>
-</div></div><figcaption><b>Baca</b>114 surah, cari cepat, navigasi juz Mushaf Madinah.</figcaption></figure><figure><div class="phone" data-tab="2"><div class="pb">
+</div></div><figcaption><b>Baca</b>114 surah, cari cepat, navigasi juz Mushaf Madinah.</figcaption></figure><figure><div class="phone" aria-hidden="true" data-tab="2"><div class="pb">
 <div class="row" style="margin:4px 0 10px"><span class="is" style="font-size:30px">Hafalan</span><span class="bo">+ Target</span></div>
 <div class="tabs"><span class="on">Qur'an</span><span>Doa &amp; Dzikir</span></div>
 <div class="row" style="justify-content:flex-start;gap:10px;margin-bottom:12px"><span class="is" style="font-size:30px">1<small style="font-size:18px;color:#7a7366">/3</small></span><span style="font-size:11.5px">target tuntas<br><span style="color:#a9a293">2 lagi, tetap semangat.</span></span></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:-4px 0 12px"><i style="height:3px;background:var(--gold);border-radius:3px"></i><i style="height:3px;background:#3a3427;border-radius:3px"></i><i style="height:3px;background:#3a3427;border-radius:3px"></i></div>
 <div class="cd" style="padding:10px 13px"><div class="row"><span class="is" style="font-size:20px">Al-Mulk</span><span class="ar" style="font-size:20px">الملك</span></div><div style="font-size:10.5px;color:#a9a293">Ayat 1–10 · 8 dari 10 ayat lancar</div><div class="pr" style="--w:80%"><b></b></div><div class="note2" style="margin:2px 0 7px">“Fokus makharijul huruf ayat 6–10”</div><span class="bt">Mulai setoran</span></div>
-<div class="cd" style="padding:10px 13px"><div class="row"><span class="is" style="font-size:20px">Al-Kahf <span class="ok">✓ Lancar</span></span><span class="ar" style="font-size:18px">الكهف</span></div><div style="font-size:10.5px;color:#a9c9aa">Ayat 1–10 · Lancar semua</div><div class="pr" style="--w:100%;margin-bottom:0"><b style="background:#8aa88b"></b></div></div><div class="cd" style="padding:10px 13px"><div class="row"><span class="is" style="font-size:20px">Ar-Rahman</span><span class="ar" style="font-size:18px">الرحمن</span></div><div style="font-size:10.5px;color:#a9a293">Ayat 1–20 · 9 dari 20 ayat lancar</div><div class="pr" style="--w:45%;margin-bottom:0"><b></b></div></div></div></div><figcaption><b>Hafalan Qur'an</b>Target per ayat, progres lancar, dan catatan fokus.</figcaption></figure><figure><div class="phone" data-tab="2"><div class="pb">
+<div class="cd" style="padding:10px 13px"><div class="row"><span class="is" style="font-size:20px">Al-Kahf <span class="ok">✓ Lancar</span></span><span class="ar" style="font-size:18px">الكهف</span></div><div style="font-size:10.5px;color:#a9c9aa">Ayat 1–10 · Lancar semua</div><div class="pr" style="--w:100%;margin-bottom:0"><b style="background:#8aa88b"></b></div></div><div class="cd" style="padding:10px 13px"><div class="row"><span class="is" style="font-size:20px">Ar-Rahman</span><span class="ar" style="font-size:18px">الرحمن</span></div><div style="font-size:10.5px;color:#a9a293">Ayat 1–20 · 9 dari 20 ayat lancar</div><div class="pr" style="--w:45%;margin-bottom:0"><b></b></div></div></div></div><figcaption><b>Hafalan Qur'an</b>Target per ayat, progres lancar, dan catatan fokus.</figcaption></figure><figure><div class="phone" aria-hidden="true" data-tab="2"><div class="pb">
 <div class="row" style="margin:4px 0 10px"><span class="is" style="font-size:30px">Hafalan</span><span class="bo">+ Target</span></div>
 <div class="tabs"><span>Qur'an</span><span class="on">Doa &amp; Dzikir</span></div>
 <div class="srch">⌕  Cari doa, dzikir, atau hadits…</div>
@@ -272,7 +282,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <p class="sub">Pilih rentang ayat dari targetmu, lalu tutup teks yang ingin diuji. Lantunkan dari ingatan, buka kunci teks untuk mencocokkan, dan tandai tiap ayat sebagai Lancar atau Belum Lancar.</p>
       <div class="f" style="margin-top:24px;background:none;padding:0;border:0"><ul><li>Tiga mode: Standar, Tutup Arab, Tutup Terjemah</li><li>Progres per ayat, misalnya Ayat 1 dari 10</li><li>Tandai Lancar atau Belum Lancar di setiap ayat</li></ul></div>
     </div>
-    <div class="visual"><div class="phone" data-tab="-1"><div class="pb" style="display:flex;flex-direction:column">
+    <div class="visual"><div class="phone" aria-hidden="true" data-tab="-1"><div class="pb" style="display:flex;flex-direction:column">
 <div style="display:flex;gap:12px;align-items:center"><span style="font-size:18px">‹</span><span style="font-size:13px;font-weight:500">Tes Hafalan &amp; Muraja'ah<br><small class="gd">Al-Mulk : 1 - 10</small></span></div>
 <div class="row" style="font-size:11px;margin-top:12px"><span class="gd">Ayat 1 dari 10</span><span style="color:#a9a293">1 / 10</span></div>
 <div class="pr" style="--w:10%;height:4px"><b></b></div>
@@ -294,7 +304,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <p class="sub">Ketuk ikon bagikan di ayat mana pun, dan Kawan Mengaji menyusunnya menjadi kartu yang rapi: teks Arab, terjemahan atau Latin, dan rujukan surahnya.</p>
       <div class="f" style="margin-top:24px;background:none;padding:0;border:0"><ul><li>Format Post, Story, atau Persegi</li><li>Pilih tampilkan terjemahan atau Latin</li><li>Salin teks, unduh gambar, atau bagikan langsung</li></ul></div>
     </div>
-    <div class="visual"><div class="phone" data-tab="-1"><div class="pb" style="padding-top:4px">
+    <div class="visual"><div class="phone" aria-hidden="true" data-tab="-1"><div class="pb" style="padding-top:4px">
 <div style="font-size:13px;margin:0 0 8px;opacity:.5">← Al-Ikhlas<br><small style="color:#7a7366">Juz 30</small></div>
 <div class="sheet"><div class="grab"></div>
 <div class="is" style="font-size:24px;margin-bottom:9px">Bagikan ayat</div>
@@ -369,13 +379,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 </section>
 </main>
 
-<footer><div class="wrap"><span>© 2026 Kawan Mengaji · Simpan, amalkan, bagikan.</span><span>Web App tersedia · Android &amp; iOS segera hadir</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Kawan Mengaji · Simpan, amalkan, bagikan.</span><span><a href="https://app.kawanmengaji.com" style="color:var(--gold);text-decoration:none">Buka Web App</a> · Android &amp; iOS segera hadir</span></div></footer>
 <script>
 {
   const ic=['<path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/>','<path d="M2 4h7a3 3 0 0 1 3 3v13a2.5 2.5 0 0 0-2.5-2.5H2zM22 4h-7a3 3 0 0 0-3 3v13a2.5 2.5 0 0 1 2.5-2.5H22z"/>','<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4"/>','<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>','<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'],lb=['Beranda','Baca','Hafalan','Jadwal','Profil'];
   document.querySelectorAll('.phone').forEach(p=>{const a=+p.dataset.tab;p.insertAdjacentHTML('afterbegin','<div class="isl"></div><div class="ps"><span>07.05</span><i>98</i></div>');if(a>=0)p.insertAdjacentHTML('beforeend','<nav class="pn">'+lb.map((l,i)=>`<span class="${i===a?'on':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">${ic[i]}</svg>${l}</span>`).join('')+'</nav>')});
   const sh=document.getElementById('shots'),mv=d=>sh.scrollBy({left:d*350,behavior:'smooth'});
   document.getElementById('sp').onclick=()=>mv(-1);document.getElementById('sn').onclick=()=>mv(1);
+  const nv=document.querySelector('.snav'),fit=()=>{nv.hidden=sh.scrollWidth<=sh.clientWidth+4};fit();addEventListener('resize',fit);
   sh.addEventListener('keydown',e=>{if(e.key==='ArrowRight')mv(1);if(e.key==='ArrowLeft')mv(-1)});sh.tabIndex=0;
 }
 </script>
