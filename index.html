@@ -1,75 +1,383 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <title>KawanMengaji - Al-Quran Digital</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Plus Jakarta Sans', 'sans-serif'],
-            serif: ['Amiri', 'serif'],
-          },
-          screens: {
-            'xxs': '320px',
-            'xs': '480px',
-          },
-          animation: {
-            'bounce-slow': 'bounce 3s infinite',
-          }
-        },
-      },
-    }
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: #f8fafc;
-      transition: background-color 0.3s ease;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .dark body {
-      background-color: #020617; /* slate-950 */
-    }
-    .arabic-font {
-      font-family: 'Amiri', serif;
-      direction: rtl;
-    }
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-    /* Touch target improvements */
-    button, [role="button"] {
-      min-height: 32px;
-      min-width: 32px;
-    }
-  </style>
-<script type="importmap">
-{
-  "imports": {
-    "@google/genai": "https://esm.sh/@google/genai@^1.39.0",
-    "react/": "https://esm.sh/react@^19.2.4/",
-    "react": "https://esm.sh/react@^19.2.4",
-    "react-dom/": "https://esm.sh/react-dom@^19.2.4/"
-  }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kawan Mengaji — Al-Qur'an, Hafalan &amp; Jadwal Sholat Tanpa Iklan</title>
+<meta name="claude:search" content="Landing page aplikasi Kawan Mengaji: Al-Qur'an digital, hafalan Qur'an dan doa, serta jadwal sholat otomatis. Tampilan gelap krem-emas dengan mockup ponsel, kartu fitur, cara pasang dan FAQ.">
+<meta name="description" content="Kawan Mengaji: aplikasi Al-Qur'an berbahasa Indonesia dengan penomoran halaman dan juz Mushaf Madinah, pelacak hafalan Qur'an serta Doa & Dzikir, dan jadwal sholat otomatis sesuai lokasi (metode Kemenag). Ringan, gratis, tanpa iklan.">
+<meta name="keywords" content="aplikasi mengaji tanpa iklan, al quran mushaf madinah, aplikasi hafalan quran, hafalan doa dzikir, jadwal sholat kemenag, kawan mengaji">
+<meta property="og:title" content="Kawan Mengaji — Teman kecil untuk istiqamah mengaji">
+<meta property="og:description" content="Baca Al-Qur'an dengan tenang, pantau hafalan Qur'an dan doa, dan tahu waktu sholat sesuai lokasimu. Tanpa iklan.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Kawan Mengaji","applicationCategory":"LifestyleApplication","operatingSystem":"Web, PWA","inLanguage":"id",
+"description":"Aplikasi Al-Qur'an digital, pelacak hafalan Qur'an serta Doa & Dzikir, dan jadwal sholat otomatis berdasarkan lokasi (metode Kemenag). Ringan dan tanpa iklan.",
+"offers":{"@type":"Offer","price":"0","priceCurrency":"IDR"},
+"featureList":["Al-Qur'an 114 surah dengan Latin dan terjemahan Indonesia","Navigasi per juz mengikuti Mushaf Madinah","Baca otomatis dengan 5 tingkat kecepatan","Pengatur ukuran huruf Arab dan Latin, pencarian ayat","Tes hafalan dan muraja'ah dengan mode Tutup Arab atau Tutup Terjemah","Bagikan ayat sebagai gambar Post, Story, atau Persegi","Pelacak hafalan Al-Qur'an dan Doa & Dzikir dengan status Sedang dihafal dan Hafal","Jadwal sholat otomatis via GPS dengan metode Kemenag RI"]
 }
 </script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Apakah Kawan Mengaji gratis dan tanpa iklan?", "acceptedAnswer": {"@type": "Answer", "text": "Ya. Kawan Mengaji gratis dan dirancang tanpa iklan pop-up maupun banner, agar membaca Al-Qur'an tetap tenang."}}, {"@type": "Question", "name": "Bagaimana cara memasang Kawan Mengaji di HP?", "acceptedAnswer": {"@type": "Answer", "text": "Di Android, buka lewat Chrome, ketuk menu titik tiga, lalu pilih Tambahkan ke layar utama. Di iPhone, buka lewat Safari, ketuk Bagikan, lalu pilih Tambahkan ke Layar Utama."}}, {"@type": "Question", "name": "Jadwal sholatnya pakai metode apa?", "acceptedAnswer": {"@type": "Answer", "text": "Metode Kemenag RI: Subuh 20°, Isya 18°, ditambah ihtiyat 2 menit. Waktu sholat dihitung langsung di HP sesuai lokasimu, atau kamu bisa memilih kota secara manual."}}, {"@type": "Question", "name": "Apakah data lokasi saya disimpan atau dikirim ke server?", "acceptedAnswer": {"@type": "Answer", "text": "Tidak dikirim ke server. Lokasi hanya disimpan di HP kamu dan dipakai untuk menyesuaikan jadwal sholat dengan tempatmu berada."}}, {"@type": "Question", "name": "Penomoran halaman dan juz mengikuti mushaf apa?", "acceptedAnswer": {"@type": "Answer", "text": "Mushaf Madinah (604 halaman, 30 juz), yang paling umum dipakai di Indonesia."}}, {"@type": "Question", "name": "Bagaimana cara tes hafalan?", "acceptedAnswer": {"@type": "Answer", "text": "Buka target hafalanmu lalu mulai setoran. Pilih mode Tutup Arab atau Tutup Terjemah, lantunkan ayat dari ingatan, buka kunci teks untuk mencocokkan, lalu tandai Lancar atau Belum Lancar."}}, {"@type": "Question", "name": "Bisakah ayat dibagikan ke Instagram atau WhatsApp?", "acceptedAnswer": {"@type": "Answer", "text": "Bisa. Ketuk ikon bagikan di ayat mana pun, pilih format Post, Story, atau Persegi, lalu salin teksnya, unduh gambarnya, atau bagikan langsung ke aplikasi lain."}}]}
+</script>
+<style>
+/* VOICE: tenang, hangat, seperti teman ngaji
+   IDEA: sampul mushaf malam hari, emas di atas tinta gelap
+   PICTURE: ponsel berisi layar asli aplikasi (bacaan, hafalan, jadwal)
+   COLOUR/TYPE: tinta #0d0d0b, krem, emas; Cormorant + Inter + Amiri
+   LAYOUT: hero dua kolom -> fitur -> jadwal -> cara pasang -> FAQ */
+:root{--bg:#0d0d0b;--el:#151411;--card:#1a1813;--bd:#2a261e;--cr:#f2ede2;--mu:#a9a293;--dim:#7a7366;--gold:#c9ab6f;--gs:rgba(201,171,111,.13);--green:#8aa88b;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font:16px/1.6 Inter,system-ui,sans-serif;background:var(--bg);color:var(--cr);-webkit-font-smoothing:antialiased;overflow-x:clip}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+a{color:inherit}
+.serif{font-family:'Cormorant Garamond',Georgia,serif}
+.nav{position:sticky;top:0;z-index:40;background:rgba(13,13,11,.88);backdrop-filter:blur(12px);border-bottom:1px solid #1d1b16}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:15px}
+.links{display:flex;gap:24px}.links a{color:var(--mu);text-decoration:none;font-size:14px}.links a:hover{color:var(--cr)}
+@media(max-width:760px){.links{display:none}}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;border-radius:999px;padding:0 22px;font:600 14px Inter,sans-serif;cursor:pointer;text-decoration:none;border:1px solid transparent;transition:.15s}
+.btn-c{background:var(--cr);color:#141310}.btn-c:hover{background:#fff}
+.btn-o{border-color:var(--bd);color:var(--cr);background:none}.btn-o:hover{border-color:var(--gold);color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center;padding:64px 0 72px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);padding:36px 0 56px;gap:40px}}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.pill{font-size:13px;font-weight:500;padding:5px 12px;border-radius:999px;display:inline-flex;align-items:center;gap:7px}
+.p-ok{color:#b7d7b8;background:rgba(138,168,139,.13);border:1px solid rgba(138,168,139,.35)}
+.p-ok i{width:6px;height:6px;border-radius:50%;background:var(--green)}
+.p-soon{color:var(--gold);background:var(--gs);border:1px solid rgba(201,171,111,.3)}
+h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(40px,5.4vw,60px);line-height:1.05;text-wrap:balance;margin-bottom:18px}
+.lead{font-size:17px;color:var(--mu);max-width:540px;margin-bottom:28px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:var(--mu)}
+.trust span::before{content:"✓ ";color:var(--gold)}
+.visual{display:flex;justify-content:center}
+.phone{width:310px;max-width:100%;background:#0d0d0b;border:6px solid #26231c;border-radius:38px;padding:18px 18px 22px;box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 0 1px #34302e;position:relative}
+.ph-top{display:flex;justify-content:space-between;font-size:11px;color:var(--dim);margin-bottom:14px}
+.greet{font-family:'Cormorant Garamond',serif;font-size:25px;line-height:1.1;margin-bottom:14px}.greet em{color:var(--gold)}
+.mc{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:13px 14px;margin-bottom:10px}
+.k{font-size:11px;color:var(--gold);margin-bottom:6px;font-weight:500}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sn{font-family:'Cormorant Garamond',serif;font-size:21px}
+.ar{font-family:Amiri,serif;font-size:21px;direction:rtl}
+.bar{height:4px;background:#2a261e;border-radius:9px;overflow:hidden;margin:9px 0 6px}.bar b{display:block;height:100%;width:var(--w);background:var(--gold)}
+.sm{font-size:12px;color:var(--mu)}
+.next{display:flex;justify-content:space-between;align-items:baseline}
+.next strong{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:500;line-height:1}
+.tag{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--gs);color:var(--gold);white-space:nowrap}
+.sec{padding:72px 0;border-top:1px solid #1b1914}
+.kick{font-size:14px;font-weight:600;color:var(--gold);margin-bottom:8px}
+h2{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(30px,3.8vw,42px);line-height:1.1;text-wrap:balance;max-width:720px}
+.sub{color:var(--mu);max-width:640px;margin-top:12px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
+@media(max-width:860px){.g3{grid-template-columns:minmax(0,1fr)}}
+.f{background:var(--el);border:1px solid var(--bd);border-radius:20px;padding:26px}
+.ic{width:42px;height:42px;border-radius:12px;background:var(--gs);color:var(--gold);display:grid;place-items:center;margin-bottom:16px}
+.f h3{font-size:18px;font-weight:600;margin-bottom:8px}
+.f p{color:var(--mu);font-size:15px;margin-bottom:14px}
+.f ul{list-style:none;display:grid;gap:7px;font-size:14px;color:var(--cr)}
+.f{display:flex;flex-direction:column}.f ul{flex:1}
+.more{display:inline-block;margin-top:18px;font-size:14px;font-weight:600;color:var(--gold);text-decoration:none}.more:hover{text-decoration:underline}
+.f li{padding-left:18px;position:relative}.f li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;margin-top:8px}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+.times{background:var(--el);border:1px solid var(--bd);border-radius:20px;padding:10px 22px}
+.t{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid #221f19;font-size:15px}
+.t:last-child{border:0}.t b{font-variant-numeric:tabular-nums;font-weight:500}
+.t.now{color:var(--gold)}
+.note{font-size:13px;color:var(--dim);margin-top:10px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:36px}
+@media(max-width:720px){.g2{grid-template-columns:minmax(0,1fr)}}
+.st{background:var(--el);border:1px solid var(--bd);border-radius:20px;padding:26px}
+.sth{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:8px}
+.sth b{font-size:17px}
+.steps{list-style:none;display:grid;gap:14px;counter-reset:s}
+.steps li{display:flex;gap:12px;color:var(--mu);font-size:15px;counter-increment:s}
+.steps li::before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;border:1px solid rgba(201,171,111,.45);color:var(--gold);font-size:13px;font-weight:600;display:grid;place-items:center}
+.steps strong{color:var(--cr);font-weight:600}
+.soon{margin-top:20px;background:linear-gradient(135deg,#1a1813,#14130f);border:1px solid var(--bd);border-radius:20px;padding:24px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
+.soon p{color:var(--mu);font-size:15px;max-width:560px}
+.faq{display:grid;gap:10px;margin-top:32px;max-width:820px}
+details{background:var(--el);border:1px solid var(--bd);border-radius:16px}
+summary{cursor:pointer;list-style:none;padding:18px 20px;font-weight:500;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--gold);font-size:20px;line-height:1;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 20px 18px;color:var(--mu);font-size:15px}
+.cta{text-align:center;padding:64px 24px;margin:8px 0 72px;border:1px solid #3a3122;border-radius:28px;background:radial-gradient(ellipse at 50% 0%,rgba(201,171,111,.16),transparent 65%),#12110d}
+.cta h2{margin:0 auto 14px}.cta .ar{font-size:30px;color:var(--gold);display:block;margin-bottom:10px}
+footer{border-top:1px solid #1b1914;padding:28px 0 40px;color:var(--dim);font-size:13px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:#1c1a15;border:1px solid var(--gold);padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.22s;z-index:60;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* phone mockups, mirip layar asli */
+.phone{width:320px;max-width:100%;background:#0c0c0a;border:7px solid #23211b;border-radius:44px;padding:0;box-shadow:0 34px 80px rgba(0,0,0,.65),0 0 0 1px #34302e,inset 0 0 0 1px #000;overflow:hidden;position:relative;font-family:'DM Sans',Inter,sans-serif;display:flex;flex-direction:column;height:640px}
+.ps{display:flex;justify-content:space-between;align-items:center;padding:14px 26px 6px;font-size:14px;font-weight:600}
+.ps i{font-style:normal;font-size:10px;background:#f2ede2;color:#000;border-radius:4px;padding:0 4px;font-weight:700}
+.isl{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:88px;height:24px;border-radius:20px;background:#000}
+.pb{flex:1;padding:10px 16px 0;overflow:hidden}
+.pn{display:flex;justify-content:space-around;border-top:1px solid #221f19;padding:8px 4px 16px;background:#0c0c0a}
+.pn span{display:grid;justify-items:center;gap:2px;font-size:9.5px;color:#7a7366;position:relative}
+.pn span.on{color:var(--gold)}.pn span.on::before{content:"";position:absolute;top:-9px;width:22px;height:2px;background:var(--gold);border-radius:2px}
+.pn svg{width:17px;height:17px}
+.is{font-family:'Instrument Serif',Georgia,serif;font-weight:400}
+.cap{font-size:9px;letter-spacing:.14em;color:#7a7366;text-transform:uppercase}
+.gd{color:var(--gold)}
+.hd{display:flex;align-items:center;justify-content:space-between;margin:4px 0 14px}
+.hd .lg{display:flex;gap:8px;align-items:center;font-size:9px;letter-spacing:.2em;font-weight:600}
+.av{width:28px;height:28px;border-radius:50%;border:1px solid #6b5a36;display:grid;place-items:center;font-size:11px;color:var(--gold)}
+.chip{font-size:10px;border:1px solid #5a4b2e;background:#1c1912;color:var(--gold);border-radius:99px;padding:4px 9px;white-space:nowrap}
+.cd{background:#14130f;border:1px solid #2a261e;border-radius:16px;padding:13px;margin-bottom:10px}
+.pill2{font-size:10px;background:#211f19;border-radius:99px;padding:3px 8px;color:var(--cr)}
+.pr{height:3px;background:#3a3427;border-radius:3px;margin:9px 0 6px;overflow:hidden}.pr b{display:block;height:100%;background:var(--gold);width:var(--w)}
+.bt{display:inline-block;background:var(--cr);color:#141310;border-radius:99px;padding:6px 14px;font-size:11px;font-weight:500}
+.bo{display:inline-block;border:1px solid #5a4b2e;color:var(--gold);border-radius:99px;padding:5px 12px;font-size:11px}
+.li{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #221f19;font-size:12.5px}
+.li .o{width:15px;height:15px;border-radius:50%;border:1.5px solid #4a4335;flex:none}
+.li small{display:block;color:#7a7366;font-size:10.5px}
+.li .ar2{margin-left:auto;font-family:Amiri,serif;font-size:17px}
+.num{font-family:'Instrument Serif',serif;color:var(--gold);font-size:19px;width:24px}
+.srch{background:#16150f;border-radius:12px;padding:9px 12px;font-size:11px;color:#6b6457;margin-bottom:12px}
+.tabs{display:flex;gap:18px;font-size:12px;color:#7a7366;border-bottom:1px solid #26231c;margin-bottom:12px}
+.tabs span{padding-bottom:7px}.tabs .on{color:var(--cr);box-shadow:inset 0 -2px var(--gold)}
+.ok{font-size:10px;background:#1f2a20;color:#a9c9aa;border-radius:99px;padding:3px 9px}
+.note2{font-family:'Instrument Serif',serif;font-style:italic;color:#a9a293;font-size:13px;margin:4px 0 9px}
+.shots{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding:36px 4px 20px;margin-top:4px}
+.shots figure{flex:none;scroll-snap-align:center;display:grid;gap:14px;justify-items:center}
+.shots figcaption{font-size:15px;color:var(--mu);text-align:center;max-width:280px}
+.shots figcaption b{color:var(--cr);display:block;font-weight:600}
+.snav{display:flex;gap:10px;justify-content:flex-end;margin-top:-8px}
+.snav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--bd);background:none;color:var(--cr);cursor:pointer;font-size:18px}
+.snav button:hover{border-color:var(--gold);color:var(--gold)}
+@media(max-width:420px){.phone{width:290px;height:600px}}
+.sheet{background:#17150f;border-radius:22px 22px 0 0;margin:0 -16px;padding:8px 16px 14px;height:100%}
+.grab{width:32px;height:3px;background:#4a4335;border-radius:3px;margin:0 auto 10px}
+.post{background:linear-gradient(170deg,#0c0c0a 60%,#1a1710);border:1px solid #221f19;border-radius:12px;padding:16px 16px 10px;text-align:center}
+.fmt{display:flex;gap:6px;margin:6px 0 9px}.fmt span{font-size:10.5px;border:1px solid #2f2b22;color:#7a7366;border-radius:99px;padding:4px 10px}
+.fmt .on{border-color:#7a6539;color:var(--cr)}.fmt .on::before{content:"● ";color:var(--gold);font-size:8px}
+.acts3{display:grid;grid-template-columns:.8fr 1fr 1.3fr;gap:8px;align-items:center;margin-top:6px;font-size:12px}.acts3>span:first-child{padding-left:6px}.b3{height:36px;display:flex!important;align-items:center;justify-content:center;gap:6px;padding:0!important;font-size:12px!important;font-weight:500}
+.md{display:grid;grid-template-columns:1fr .8fr 1fr;gap:5px;margin:10px 0 12px}.md span{font-size:9.5px;border:1px solid #2a261e;border-radius:8px;padding:6px 0;text-align:center;color:#a9a293;background:#121110}.md .on{border-color:#a8894d;color:var(--gold);background:#1c1912}
+.lock{border:1px dashed #4a4335;border-radius:12px;padding:16px 10px;text-align:center;margin:8px 0 10px}
+.fb{display:grid;grid-template-columns:24px 1fr 1fr;gap:7px;align-items:center;border-top:1px solid #221f19;margin:0 -16px;padding:10px 16px 16px;font-size:11.5px}
+.fb span{height:34px;border-radius:10px;display:grid;place-items:center}
+@media(min-width:861px){.rev>:first-child{order:2}}
+</style>
 </head>
-<body>
-  <div id="root"></div>
-<script src="/env-config.js"></script>
-<script type="module" src="/index.tsx"></script>
+<body id="top">
+<header class="nav"><div class="wrap">
+  <a href="#top" class="brand">
+    <svg width="26" height="24" viewBox="0 0 120 110" fill="none" aria-hidden="true"><path d="M20 26 C36 22,50 28,60 40 C70 28,84 22,100 26 L92 52 C78 48,66 52,60 60 C54 52,42 48,28 52 Z" fill="#F2EDE2"/><path d="M40 54 L84 88" stroke="#F2EDE2" stroke-width="10" stroke-linecap="round"/><path d="M80 54 L36 88" stroke="#F2EDE2" stroke-width="10" stroke-linecap="round"/><path d="M24 93 C48 101,78 99,96 89" stroke="#C9AB6F" stroke-width="4" stroke-linecap="round"/></svg>
+    Kawan Mengaji
+  </a>
+  <nav class="links"><a href="#fitur">Fitur</a><a href="#tampilan">Tampilan</a><a href="#bagikan">Bagikan Ayat</a><a href="#jadwal">Jadwal Sholat</a><a href="#cara-pasang">Cara Pasang</a><a href="#faq">FAQ</a></nav>
+  <a href="https://app.kawanmengaji.com" class="btn btn-c">Buka Aplikasi</a>
+</div></header>
+
+<main class="wrap">
+<section class="hero">
+  <div>
+    <div class="pills"><span class="pill p-ok"><i></i>Web App (PWA) tersedia</span><span class="pill p-soon">Android &amp; iOS segera hadir</span></div>
+    <h1>Teman kecil untuk istiqamah mengaji.</h1>
+    <p class="lead">Baca Al-Qur'an dengan tenang, jaga hafalan ayat dan doa harian, dan tahu kapan waktu sholat berikutnya di tempatmu. Semua dalam satu aplikasi berbahasa Indonesia, gratis dan tanpa iklan.</p>
+    <div class="acts">
+      <a href="https://app.kawanmengaji.com" class="btn btn-c"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5,3 19,12 5,21"/></svg>Mulai Mengaji</a>
+      <a href="#cara-pasang" class="btn btn-o">Cara pasang di HP</a>
+    </div>
+    <div class="trust"><span>Tanpa iklan</span><span>Mushaf Madinah</span><span>Metode Kemenag RI</span></div>
+  </div>
+  <div class="visual" aria-label="Contoh tampilan aplikasi">
+    <div class="phone" data-tab="0"><div class="pb">
+<div class="hd"><span class="lg"><svg width="20" height="18" viewBox="0 0 120 110" fill="none"><path d="M20 26 C36 22,50 28,60 40 C70 28,84 22,100 26 L92 52 C78 48,66 52,60 60 C54 52,42 48,28 52 Z" fill="#F2EDE2"/><path d="M40 54 L84 88" stroke="#F2EDE2" stroke-width="10" stroke-linecap="round"/><path d="M80 54 L36 88" stroke="#F2EDE2" stroke-width="10" stroke-linecap="round"/><path d="M24 93 C48 101,78 99,96 89" stroke="#C9AB6F" stroke-width="4" stroke-linecap="round"/></svg>KAWAN MENGAJI</span><span class="av">A</span></div>
+<div class="cap">Rabu · 29 Jumadil Akhir 1448 H</div>
+<div class="is" style="font-size:27px;line-height:1.05;margin:6px 0 10px">Assalamu'alaikum,<br><em class="gd">Fulan.</em></div>
+<div class="row" style="font-size:11px;margin-bottom:14px"><span><span class="gd">●</span> 1 hari beruntun</span><span class="chip">Subuh 5 jam 48 menit lagi</span></div>
+<div class="cd"><div class="row"><span class="cap gd" style="font-weight:600">Lanjutkan bacaan</span><span class="pill2">Juz 29 · Surah ke-67</span></div>
+<div class="row" style="margin-top:8px"><span><span class="is" style="font-size:25px">Al-Mulk</span><br><em class="is" style="color:#a9a293;font-size:14px">Kerajaan</em></span><span class="ar" style="font-size:26px">الملك</span></div>
+<div class="pr" style="--w:10%"><b></b></div><div class="row" style="font-size:10.5px;color:#a9a293"><span>Ayat 3 dari 30</span><span class="gd">10% selesai</span></div>
+<div style="margin-top:11px"><span class="bt">▶ Lanjutkan</span></div></div>
+<div class="row" style="margin:12px 0 2px"><span class="cap">Hari ini</span><span style="font-size:10.5px;color:#7a7366">1 dari 3 selesai</span></div>
+<div class="li"><span class="o" style="background:var(--gold);border-color:var(--gold)"></span><span>Muraja'ah Al-Mulk<small>Ayat 1–10 · ±10 menit</small></span></div>
+<div class="li"><span class="o"></span><span>Dzikir petang<small>Setelah Ashar</small></span></div>
+</div></div>
+  </div>
+</section>
+
+<section class="sec" id="fitur">
+  <div class="kick">Fitur utama</div>
+  <h2>Baca, hafal, dan jaga waktu sholat dalam satu aplikasi.</h2>
+  <p class="sub">Dibuat untuk rutinitas harian: buka sebentar setelah sholat, lanjut dari ayat terakhir, lalu tutup dengan tenang.</p>
+  <div class="g3">
+    <article class="f">
+      <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+      <h3>Baca Al-Qur'an dengan nyaman</h3>
+      <p>114 surah lengkap dengan Latin dan terjemahan Indonesia, penomoran juz sesuai Mushaf Madinah.</p>
+      <ul><li>Lanjut otomatis dari ayat terakhir yang dibaca</li><li>Huruf Arab dan Latin bisa diperbesar</li><li>Cari ayat lewat nomor surah atau kata</li></ul>
+      <a href="#tampilan" class="more">Lihat tampilan →</a>
+    </article>
+    <article class="f">
+      <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></div>
+      <h3>Hafalan yang terpantau</h3>
+      <p>Surah dan doa harian yang sedang kamu hafal ada di satu tempat, lengkap dengan progres per ayat.</p>
+      <ul><li>Target hafalan per rentang ayat</li><li>Status Sedang dihafal → Lancar</li><li>Kumpulan Doa &amp; Dzikir harian</li></ul>
+      <a href="#tes-hafalan" class="more">Coba tes hafalan →</a>
+    </article>
+    <article class="f">
+      <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+      <h3>Tahu kapan waktu sholat berikutnya</h3>
+      <p>Jadwal dihitung untuk lokasimu dengan metode Kemenag RI, dan tetap jalan tanpa internet.</p>
+      <ul><li>Hitung mundur ke waktu sholat berikutnya</li><li>Lokasi terakhir diingat</li><li>Bisa pilih kota manual</li></ul>
+      <a href="#jadwal" class="more">Lihat jadwal →</a>
+    </article>
+  </div>
+</section>
+
+<section class="sec" id="tampilan">
+  <div class="kick">Tampilan aplikasi</div>
+  <h2>Tenang di mata, jelas di setiap layar.</h2>
+  <div class="shots" id="shots"><figure><div class="phone" data-tab="1"><div class="pb">
+<div class="is" style="font-size:30px;margin:4px 0 12px">Al-Qur'an</div>
+<div class="srch">⌕  Cari surah, arti, atau nomor…</div>
+<div class="tabs"><span class="on">Surah</span><span>Juz</span><span>Penanda</span></div>
+<div class="li"><span class="num">01</span><span>Al-Fatihah<small>Makkiyah · 7 ayat</small></span><span class="ar2">الفاتحة</span></div><div class="li"><span class="num">02</span><span>Al-Baqarah<small>Madaniyah · 286 ayat</small></span><span class="ar2">البقرة</span></div><div class="li"><span class="num">03</span><span>Ali 'Imran<small>Madaniyah · 200 ayat</small></span><span class="ar2">آل عمران</span></div><div class="li"><span class="num">04</span><span>An-Nisa'<small>Madaniyah · 176 ayat</small></span><span class="ar2">النساء</span></div><div class="li"><span class="num">05</span><span>Al-Ma'idah<small>Madaniyah · 120 ayat</small></span><span class="ar2">المائدة</span></div><div class="li"><span class="num">06</span><span>Al-An'am<small>Makkiyah · 165 ayat</small></span><span class="ar2">الأنعام</span></div><div class="li"><span class="num">07</span><span>Al-A'raf<small>Makkiyah · 206 ayat</small></span><span class="ar2">الأعراف</span></div>
+</div></div><figcaption><b>Baca</b>114 surah, cari cepat, navigasi juz Mushaf Madinah.</figcaption></figure><figure><div class="phone" data-tab="2"><div class="pb">
+<div class="row" style="margin:4px 0 10px"><span class="is" style="font-size:30px">Hafalan</span><span class="bo">+ Target</span></div>
+<div class="tabs"><span class="on">Qur'an</span><span>Doa &amp; Dzikir</span></div>
+<div class="row" style="justify-content:flex-start;gap:10px;margin-bottom:12px"><span class="is" style="font-size:30px">1<small style="font-size:18px;color:#7a7366">/3</small></span><span style="font-size:11.5px">target tuntas<br><span style="color:#a9a293">2 lagi, tetap semangat.</span></span></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:-4px 0 12px"><i style="height:3px;background:var(--gold);border-radius:3px"></i><i style="height:3px;background:#3a3427;border-radius:3px"></i><i style="height:3px;background:#3a3427;border-radius:3px"></i></div>
+<div class="cd" style="padding:10px 13px"><div class="row"><span class="is" style="font-size:20px">Al-Mulk</span><span class="ar" style="font-size:20px">الملك</span></div><div style="font-size:10.5px;color:#a9a293">Ayat 1–10 · 8 dari 10 ayat lancar</div><div class="pr" style="--w:80%"><b></b></div><div class="note2" style="margin:2px 0 7px">“Fokus makharijul huruf ayat 6–10”</div><span class="bt">Mulai setoran</span></div>
+<div class="cd" style="padding:10px 13px"><div class="row"><span class="is" style="font-size:20px">Al-Kahf <span class="ok">✓ Lancar</span></span><span class="ar" style="font-size:18px">الكهف</span></div><div style="font-size:10.5px;color:#a9c9aa">Ayat 1–10 · Lancar semua</div><div class="pr" style="--w:100%;margin-bottom:0"><b style="background:#8aa88b"></b></div></div><div class="cd" style="padding:10px 13px"><div class="row"><span class="is" style="font-size:20px">Ar-Rahman</span><span class="ar" style="font-size:18px">الرحمن</span></div><div style="font-size:10.5px;color:#a9a293">Ayat 1–20 · 9 dari 20 ayat lancar</div><div class="pr" style="--w:45%;margin-bottom:0"><b></b></div></div></div></div><figcaption><b>Hafalan Qur'an</b>Target per ayat, progres lancar, dan catatan fokus.</figcaption></figure><figure><div class="phone" data-tab="2"><div class="pb">
+<div class="row" style="margin:4px 0 10px"><span class="is" style="font-size:30px">Hafalan</span><span class="bo">+ Target</span></div>
+<div class="tabs"><span>Qur'an</span><span class="on">Doa &amp; Dzikir</span></div>
+<div class="srch">⌕  Cari doa, dzikir, atau hadits…</div>
+<div class="row"><span class="cap">Sedang dihafal</span><span style="font-size:10.5px;color:#7a7366">1/1 lancar</span></div>
+<div class="li"><span>Doa Istighfar/Taubat<small>Latihan 1×</small></span><span class="ok" style="margin-left:auto">Lancar</span></div>
+<div class="cd" style="margin-top:12px;display:flex;gap:12px"><span class="av" style="border-radius:10px;width:40px;height:40px;background:#2a2417;border:0">❏</span><span><span class="is" style="font-size:20px">Doa-doa</span><br><span style="font-size:10.5px;color:#a9a293">Do'a harian per kategori</span><br><span class="gd" style="font-size:11px">42 kategori · 216 bacaan</span></span></div>
+<div class="cd" style="display:flex;gap:12px"><span class="av" style="border-radius:10px;width:40px;height:40px;background:#2a2417;border:0">☰</span><span><span class="is" style="font-size:20px">Dzikir</span><br><span style="font-size:10.5px;color:#a9a293">Dzikir, wirid &amp; bacaan pendek</span><br><span class="gd" style="font-size:11px">3 kategori · 11 bacaan</span></span></div>
+</div></div><figcaption><b>Doa &amp; Dzikir</b>Ratusan doa harian per kategori, lengkap dengan status hafalan.</figcaption></figure></div>
+  <div class="snav"><button type="button" id="sp" aria-label="Sebelumnya">←</button><button type="button" id="sn" aria-label="Berikutnya">→</button></div>
+</section>
+
+<section class="sec" id="tes-hafalan">
+  <div class="split rev">
+    <div>
+      <div class="kick">Tes hafalan &amp; muraja'ah</div>
+      <h2>Uji hafalanmu ayat demi ayat, dari ingatan.</h2>
+      <p class="sub">Pilih rentang ayat dari targetmu, lalu tutup teks yang ingin diuji. Lantunkan dari ingatan, buka kunci teks untuk mencocokkan, dan tandai tiap ayat sebagai Lancar atau Belum Lancar.</p>
+      <div class="f" style="margin-top:24px;background:none;padding:0;border:0"><ul><li>Tiga mode: Standar, Tutup Arab, Tutup Terjemah</li><li>Progres per ayat, misalnya Ayat 1 dari 10</li><li>Tandai Lancar atau Belum Lancar di setiap ayat</li></ul></div>
+    </div>
+    <div class="visual"><div class="phone" data-tab="-1"><div class="pb" style="display:flex;flex-direction:column">
+<div style="display:flex;gap:12px;align-items:center"><span style="font-size:18px">‹</span><span style="font-size:13px;font-weight:500">Tes Hafalan &amp; Muraja'ah<br><small class="gd">Al-Mulk : 1 - 10</small></span></div>
+<div class="row" style="font-size:11px;margin-top:12px"><span class="gd">Ayat 1 dari 10</span><span style="color:#a9a293">1 / 10</span></div>
+<div class="pr" style="--w:10%;height:4px"><b></b></div>
+<div class="md"><span>Mode Standar</span><span class="on">✓ Tutup Arab</span><span>Tutup Terjemah</span></div>
+<div class="cd" style="text-align:center;padding:10px"><div class="gd" style="font-size:9px">— ★ —</div><div class="ar" style="font-size:20px">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div><div style="font-size:9px;font-style:italic;color:#a9a293">Dengan nama Allah Yang Maha Pengasih lagi Maha Penyayang</div></div>
+<div class="cd" style="border-color:#7a6539;flex:1"><div class="row"><span class="av" style="width:24px;height:24px;font-size:10px;border:0;background:#211f19;color:var(--cr)">1</span><span style="font-size:11px;display:flex;gap:5px;align-items:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#c9ab6f" stroke-width="2.4"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Buka Kunci Teks</span></div>
+<div class="lock" style="border-style:solid;border-color:#2a261e;padding:18px 10px"><svg width="18" height="20" viewBox="0 0 24 26" fill="#a9a293"><rect x="3" y="11" width="18" height="14" rx="3"/><path d="M7 11V7a5 5 0 0 1 10 0v4" fill="none" stroke="#a9a293" stroke-width="2.6"/><circle cx="12" cy="18" r="2" fill="#14130f"/></svg><div style="font-size:11.5px;color:#a9a293;margin-top:6px">Coba lantunkan dari ingatanmu</div></div>
+<div style="font-size:11px;color:#a9a293">Maha Berkah Zat yang menguasai (segala) kerajaan dan Dia Maha Kuasa atas segala sesuatu,</div></div>
+<div class="fb"><span>←</span><span style="border:1px solid #2a261e;color:var(--gold)">Belum Lancar</span><span style="background:var(--gold);color:#141310;font-weight:500">✓ Lancar √</span></div>
+</div></div></div>
+  </div>
+</section>
+
+<section class="sec" id="bagikan">
+  <div class="split">
+    <div>
+      <div class="kick">Bagikan ayat</div>
+      <h2>Satu ayat, siap dibagikan ke media sosial.</h2>
+      <p class="sub">Ketuk ikon bagikan di ayat mana pun, dan Kawan Mengaji menyusunnya menjadi kartu yang rapi: teks Arab, terjemahan atau Latin, dan rujukan surahnya.</p>
+      <div class="f" style="margin-top:24px;background:none;padding:0;border:0"><ul><li>Format Post, Story, atau Persegi</li><li>Pilih tampilkan terjemahan atau Latin</li><li>Salin teks, unduh gambar, atau bagikan langsung</li></ul></div>
+    </div>
+    <div class="visual"><div class="phone" data-tab="-1"><div class="pb" style="padding-top:4px">
+<div style="font-size:13px;margin:0 0 8px;opacity:.5">← Al-Ikhlas<br><small style="color:#7a7366">Juz 30</small></div>
+<div class="sheet"><div class="grab"></div>
+<div class="is" style="font-size:24px;margin-bottom:9px">Bagikan ayat</div>
+<div class="post"><div class="cap gd" style="text-align:left;margin-bottom:22px">Ayat hari ini</div>
+<div class="ar" style="font-size:30px;direction:rtl">اللّٰهُ الصَّمَدُ</div>
+<div style="width:20px;height:1px;background:#3a3427;margin:10px auto"></div>
+<div class="is" style="font-style:italic;font-size:15px">“Allah tempat meminta segala sesuatu.”</div>
+<div class="cap" style="margin:6px 0 22px">QS. Al-Ikhlas: 2</div>
+<div class="row" style="border-top:1px solid #221f19;padding-top:8px"><span class="lg" style="display:flex;gap:6px;align-items:center;font-size:8px;letter-spacing:.2em;font-weight:600"><svg width="16" height="15" viewBox="0 0 120 110" fill="none"><path d="M20 26 C36 22,50 28,60 40 C70 28,84 22,100 26 L92 52 C78 48,66 52,60 60 C54 52,42 48,28 52 Z" fill="#F2EDE2"/><path d="M40 54 L84 88M80 54 L36 88" stroke="#F2EDE2" stroke-width="10" stroke-linecap="round"/></svg>KAWAN MENGAJI</span><span style="font-size:8.5px;color:#7a7366">@kawanmengaji</span></div></div>
+<div class="cap" style="margin-top:10px">Format</div><div class="fmt"><span class="on">Post</span><span>Story</span><span>Persegi</span></div>
+<div class="cap">Tampilkan</div><div class="fmt"><span class="on">Terjemahan</span><span>Latin</span></div>
+<div class="acts3"><span>Salin</span><span class="b3 bo">Unduh</span><span class="b3 bt"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 15V3M7 8l5-5 5 5M5 13v7h14v-7"/></svg>Bagikan</span></div>
+</div></div></div></div>
+  </div>
+</section>
+
+<section class="sec" id="jadwal">
+  <div class="split">
+    <div>
+      <div class="kick">Jadwal sholat</div>
+      <h2>Dihitung untuk titikmu, bukan sekadar kotamu.</h2>
+      <p class="sub">Kawan Mengaji memakai parameter Kemenag RI: sudut Subuh 20°, Isya 18°, dan ihtiyat 2 menit. Izinkan akses lokasi sekali, dan jadwal langsung menyesuaikan. Sedang di perjalanan tanpa sinyal GPS? Pilih kota dari daftar.</p>
+    </div>
+    <div>
+      <div class="times" aria-label="Contoh tampilan jadwal">
+        <div class="t"><span>Subuh</span><b>04:12</b></div>
+        <div class="t"><span>Dzuhur</span><b>11:48</b></div>
+        <div class="t now"><span>Ashar · berikutnya</span><b>15:12</b></div>
+        <div class="t"><span>Maghrib</span><b>18:03</b></div>
+        <div class="t"><span>Isya</span><b>19:17</b></div>
+      </div>
+      <p class="note">Contoh tampilan. Waktu sebenarnya mengikuti lokasi dan tanggal.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="cara-pasang">
+  <div class="kick">Cara pasang</div>
+  <h2>Pasang di layar utama HP, tanpa unduh file besar.</h2>
+  <p class="sub">Kawan Mengaji berjalan sebagai Web App (PWA): ikon di layar utama, terbuka layar penuh seperti aplikasi biasa.</p>
+  <div class="g2">
+    <div class="st"><div class="sth"><b>Android</b><span class="tag">Google Chrome</span></div>
+      <ol class="steps"><li><span>Buka <strong>Kawan Mengaji</strong> di Chrome.</span></li><li><span>Ketuk <strong>titik tiga (⋮)</strong> di pojok kanan atas.</span></li><li><span>Pilih <strong>Tambahkan ke layar utama</strong> atau <strong>Instal aplikasi</strong>.</span></li></ol></div>
+    <div class="st"><div class="sth"><b>iPhone &amp; iPad</b><span class="tag">Safari</span></div>
+      <ol class="steps"><li><span>Buka <strong>Kawan Mengaji</strong> di Safari.</span></li><li><span>Ketuk ikon <strong>Bagikan</strong> (kotak dengan panah ke atas).</span></li><li><span>Pilih <strong>Tambahkan ke Layar Utama</strong>, lalu <strong>Tambah</strong>.</span></li></ol></div>
+  </div>
+  <div class="soon">
+    <p><strong style="color:var(--cr)">Versi Play Store &amp; App Store sedang dikembangkan.</strong> Tanggal rilis akan diumumkan di halaman ini. Sementara itu, versi Web App sudah bisa dipakai sepenuhnya.</p>
+    <span class="pill p-soon">Segera hadir</span>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="kick">Tanya jawab</div>
+  <h2>Pertanyaan yang sering diajukan.</h2>
+  <div class="faq">
+    <details open><summary>Apakah Kawan Mengaji gratis dan tanpa iklan?</summary><p>Ya. Kawan Mengaji gratis dan dirancang tanpa iklan pop-up maupun banner, agar membaca Al-Qur&#x27;an tetap tenang.</p></details>
+    <details><summary>Bagaimana cara memasang Kawan Mengaji di HP?</summary><p>Di Android, buka lewat Chrome, ketuk menu titik tiga, lalu pilih Tambahkan ke layar utama. Di iPhone, buka lewat Safari, ketuk Bagikan, lalu pilih Tambahkan ke Layar Utama.</p></details>
+    <details><summary>Jadwal sholatnya pakai metode apa?</summary><p>Metode Kemenag RI: Subuh 20°, Isya 18°, ditambah ihtiyat 2 menit. Waktu sholat dihitung langsung di HP sesuai lokasimu, atau kamu bisa memilih kota secara manual.</p></details>
+    <details><summary>Apakah data lokasi saya disimpan atau dikirim ke server?</summary><p>Tidak dikirim ke server. Lokasi hanya disimpan di HP kamu dan dipakai untuk menyesuaikan jadwal sholat dengan tempatmu berada.</p></details>
+    <details><summary>Penomoran halaman dan juz mengikuti mushaf apa?</summary><p>Mushaf Madinah (604 halaman, 30 juz), yang paling umum dipakai di Indonesia.</p></details>
+    <details><summary>Bagaimana cara tes hafalan?</summary><p>Buka target hafalanmu lalu mulai setoran. Pilih mode Tutup Arab atau Tutup Terjemah, lantunkan ayat dari ingatan, buka kunci teks untuk mencocokkan, lalu tandai Lancar atau Belum Lancar.</p></details>
+    <details><summary>Bisakah ayat dibagikan ke Instagram atau WhatsApp?</summary><p>Bisa. Ketuk ikon bagikan di ayat mana pun, pilih format Post, Story, atau Persegi, lalu salin teksnya, unduh gambarnya, atau bagikan langsung ke aplikasi lain.</p></details>
+  </div>
+</section>
+
+<section class="cta">
+  <span class="ar">اقْرَأْ</span>
+  <h2>Mulai dari satu ayat hari ini.</h2>
+  <p class="sub" style="margin:0 auto 26px">Sedikit tapi rutin lebih dicintai daripada banyak tapi jarang.</p>
+  <a href="https://app.kawanmengaji.com" class="btn btn-c">Buka Kawan Mengaji</a>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Kawan Mengaji · Simpan, amalkan, bagikan.</span><span>Web App tersedia · Android &amp; iOS segera hadir</span></div></footer>
+<script>
+{
+  const ic=['<path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/>','<path d="M2 4h7a3 3 0 0 1 3 3v13a2.5 2.5 0 0 0-2.5-2.5H2zM22 4h-7a3 3 0 0 0-3 3v13a2.5 2.5 0 0 1 2.5-2.5H22z"/>','<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4"/>','<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>','<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'],lb=['Beranda','Baca','Hafalan','Jadwal','Profil'];
+  document.querySelectorAll('.phone').forEach(p=>{const a=+p.dataset.tab;p.insertAdjacentHTML('afterbegin','<div class="isl"></div><div class="ps"><span>07.05</span><i>98</i></div>');if(a>=0)p.insertAdjacentHTML('beforeend','<nav class="pn">'+lb.map((l,i)=>`<span class="${i===a?'on':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">${ic[i]}</svg>${l}</span>`).join('')+'</nav>')});
+  const sh=document.getElementById('shots'),mv=d=>sh.scrollBy({left:d*350,behavior:'smooth'});
+  document.getElementById('sp').onclick=()=>mv(-1);document.getElementById('sn').onclick=()=>mv(1);
+  sh.addEventListener('keydown',e=>{if(e.key==='ArrowRight')mv(1);if(e.key==='ArrowLeft')mv(-1)});sh.tabIndex=0;
+}
+</script>
 </body>
 </html>
